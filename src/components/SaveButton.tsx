@@ -1,5 +1,5 @@
 import { useSavedSessions } from "@/hooks/useSavedSessions";
-import { BookmarkIcon, CheckIcon, PlusIcon } from "./icons";
+import { BookmarkIcon, CheckIcon, PlusIcon } from "@devhorizon/ui";
 
 type Tone = "light" | "dark" | "primary";
 

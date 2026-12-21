@@ -1,7 +1,7 @@
 import { trackStyles } from "@/lib/trackStyles";
 import { focusRing } from "@/lib/ui";
 import type { Track, TrackFilterValue } from "@/types";
-import { SectionHeading } from "../SectionHeading";
+import { SectionHeading } from "@devhorizon/ui";
 
 interface TracksSectionProps {
   tracks: Track[];

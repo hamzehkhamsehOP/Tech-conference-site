@@ -1,7 +1,7 @@
 import { formatTimeRange, getDay } from "@/lib/schedule";
 import { trackStyles } from "@/lib/trackStyles";
 import type { ConferenceDay, SessionWithSpeaker, Speaker } from "@/types";
-import { ArrowRightIcon, MapPinIcon } from "../icons";
+import { ArrowRightIcon, MapPinIcon } from "@devhorizon/ui";
 import { SaveButton } from "../SaveButton";
 import { SpeakerPhoto } from "../SpeakerPhoto";
 import { Chip, TrackTag } from "../TrackTag";

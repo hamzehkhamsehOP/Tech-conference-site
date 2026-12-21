@@ -1,8 +1,7 @@
 import { outlineButton } from "@/lib/ui";
 import { SPEAKERS_PAGE_SIZE } from "@/services/speakerService";
 import type { Session, Speaker, SpeakerPage } from "@/types";
-import { Spinner } from "../icons";
-import { SectionHeading } from "../SectionHeading";
+import { SectionHeading, Spinner } from "@devhorizon/ui";
 import { SpeakerCard, SpeakerCardSkeleton } from "../SpeakerCard";
 
 export type SpeakersStatus = "idle" | "filtering" | "loading-more" | "error";

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Modal } from "@/components/modals/Modal";
+import { Modal } from "@devhorizon/ui";
 
 function renderModal({ open = true, contentKey = "a" } = {}) {
   const onClose = vi.fn();

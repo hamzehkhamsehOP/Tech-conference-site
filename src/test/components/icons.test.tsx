@@ -12,7 +12,7 @@ import {
   PlusIcon,
   Spinner,
   TrashIcon,
-} from "@/components/icons";
+} from "@devhorizon/ui";
 
 const icons = {
   AlertIcon,

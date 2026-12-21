@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@devhorizon/ui/styles.css";
 
 @theme inline {
   --font-display: var(--font-chakra-petch), ui-sans-serif, system-ui, sans-serif;
@@ -72,28 +73,6 @@
 
 body {
   @apply bg-ink font-mono text-fg;
-}
-
-/* Native <dialog> modal */
-dialog.modal::backdrop {
-  background: rgb(1 12 18 / 0.8);
-  backdrop-filter: blur(3px);
-}
-
-dialog.modal[open] {
-  animation: modal-in 0.18s ease-out;
-}
-
-@keyframes modal-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-
-/* Stop the page from scrolling behind an open modal */
-html:has(dialog[open]) {
-  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

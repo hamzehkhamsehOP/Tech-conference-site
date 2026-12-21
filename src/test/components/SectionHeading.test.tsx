@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { SectionHeading } from "@/components/SectionHeading";
+import { SectionHeading } from "@devhorizon/ui";
 
 describe("SectionHeading", () => {
   it("shows the code-style text but reads the plain label to screen readers", () => {
