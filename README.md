@@ -9,6 +9,8 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build    # production build
 npm run lint
+npm test         # unit tests in watch mode (npm run test:run runs them once)
+npm run test:coverage   # run once with a coverage report for the components (coverage/index.html)
 ```
 
 ## Features
@@ -39,6 +41,15 @@ Every file in `src/pages/` is a route: `index.tsx` is `/` and `my-schedule.tsx` 
 - **Links:** `<Link>` from `next/link` switches pages without a full reload. `/#schedule`, `/#speakers` and `/#tracks` are links to sections on Home, not separate routes.
 - **Active link:** the navbar reads `useRouter().pathname` from `next/router` to highlight the current page.
 - **Not routes:** the modals, the track filter and "view all" are state inside the page, so the URL doesn't change.
+
+## Tests
+
+Every component in `src/components/` has a unit test in `src/test/components/`, in the same subfolder (`components/home/HomeView.tsx` → `test/components/home/HomeView.test.tsx`), and together they cover 100% of the components. They use **Vitest**, **React Testing Library** and **jsdom**, set up as in the Next.js testing guide.
+
+- **What they check:** what the user sees and can do: text, roles and accessible names, clicks and the keyboard, rather than class names or internals.
+- **Data:** `src/test/fixtures.ts` has small made-up speakers and sessions for focused tests, plus the real demo data for the sections and pages.
+- **Real services:** the views call the real services. `src/test/setup.ts` removes the simulated network delay, resets saved sessions after every test, and fills the gaps in jsdom: `<dialog>` (`showModal`, `close`, <kbd>Esc</kbd>) and scrolling.
+- **Mocks:** only `next/router` (Navbar, Layout) and `next/head` (PageHead) are mocked. `HomeView`'s tests wrap `getSpeakers` in a spy so they can make one request slow or failing, which is how the stale-response and error states are tested.
 
 ## Design
 
@@ -72,6 +83,10 @@ src/
 │   └── apiClient.ts            # simulated latency in the browser
 ├── hooks/                      # useSavedSessions, useIsClient
 ├── lib/                        # schedule helpers (highlights, conflicts), track colours, shared classes
+├── test/
+│   ├── components/             # Unit tests, in the same folders as src/components
+│   ├── setup.ts                # Vitest setup: jsdom gaps, store reset, no fake latency
+│   └── fixtures.ts             # Test speakers and sessions, plus the real demo data
 └── types/                      # shared TypeScript types
 ```
 
