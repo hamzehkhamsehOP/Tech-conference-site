@@ -1,5 +1,5 @@
 import type { ConferenceDay, SessionWithSpeaker, Speaker } from "@/types";
-import { Modal } from "./Modal";
+import { Modal } from "@devhorizon/ui";
 import { SessionDetails } from "./SessionDetails";
 import { SpeakerDetails } from "./SpeakerDetails";
 

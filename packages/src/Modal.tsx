@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { CloseIcon } from "../icons";
+import { CloseIcon } from "./icons";
 
 interface ModalProps {
   open: boolean;

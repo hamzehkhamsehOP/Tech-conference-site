@@ -1,0 +1,32 @@
+/*
+ * Styles for @devhorizon/ui. Import this file right after "tailwindcss":
+ *   @import "@devhorizon/ui/styles.css";
+ *
+ * The components use the app's theme, so the app must define these in @theme:
+ * the colours ink, ink-2, line, fg, mute and lime, and the shadow hard-lime-lg.
+ */
+
+/* Let Tailwind find the class names used in this package's components. */
+@source "./";
+
+/* Native <dialog> modal */
+dialog.modal::backdrop {
+  background: rgb(1 12 18 / 0.8);
+  backdrop-filter: blur(3px);
+}
+
+dialog.modal[open] {
+  animation: modal-in 0.18s ease-out;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Stop the page from scrolling behind an open modal */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

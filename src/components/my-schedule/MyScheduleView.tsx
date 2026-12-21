@@ -5,9 +5,8 @@ import { focusRing, outlineButton } from "@/lib/ui";
 import type { ConferenceDay, SessionWithSpeaker } from "@/types";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { AlertIcon, ArrowRightIcon, CloseIcon, TrashIcon } from "../icons";
+import { AlertIcon, ArrowRightIcon, CloseIcon, SectionHeading, TrashIcon } from "@devhorizon/ui";
 import { ConferenceModal, type ModalState } from "../modals/ConferenceModal";
-import { SectionHeading } from "../SectionHeading";
 import { SessionTicket } from "../SessionTicket";
 
 interface MyScheduleViewProps {

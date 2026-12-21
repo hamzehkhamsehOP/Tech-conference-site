@@ -1,8 +1,8 @@
-import { useState } from "react";
 import { getDay, pickHighlights } from "@/lib/schedule";
 import { outlineButton } from "@/lib/ui";
 import type { ConferenceDay, SessionWithSpeaker } from "@/types";
-import { SectionHeading } from "../SectionHeading";
+import { useState } from "react";
+import { SectionHeading } from "@devhorizon/ui";
 import { SessionTicket } from "../SessionTicket";
 
 const HIGHLIGHT_COUNT = 4;

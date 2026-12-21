@@ -3,7 +3,7 @@ import { formatTime, getDay } from "@/lib/schedule";
 import { inkButton } from "@/lib/ui";
 import type { ConferenceDay, SessionWithSpeaker } from "@/types";
 import Image from "next/image";
-import { ArrowRightIcon } from "../icons";
+import { ArrowRightIcon } from "@devhorizon/ui";
 
 interface HeroProps {
   featured: SessionWithSpeaker;

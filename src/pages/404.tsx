@@ -1,7 +1,7 @@
-import { ArrowRightIcon } from "@/components/icons";
 import { PageHead } from "@/components/PageHead";
 import { outlineButton } from "@/lib/ui";
 import Link from "next/link";
+import { ArrowRightIcon } from "@devhorizon/ui";
 
 export default function NotFoundPage() {
   return (

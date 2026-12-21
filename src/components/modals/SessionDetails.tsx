@@ -2,7 +2,7 @@ import { formatTimeRange, getDay } from "@/lib/schedule";
 import { trackStyles } from "@/lib/trackStyles";
 import { getTrackName } from "@/services/trackService";
 import type { ConferenceDay, SessionWithSpeaker, Speaker } from "@/types";
-import { ArrowRightIcon } from "../icons";
+import { ArrowRightIcon } from "@devhorizon/ui";
 import { SaveButton } from "../SaveButton";
 import { SpeakerPhoto } from "../SpeakerPhoto";
 import { Chip } from "../TrackTag";
