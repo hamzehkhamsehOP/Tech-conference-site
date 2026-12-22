@@ -1,4 +1,4 @@
-import { useSavedSessions } from "@/hooks/useSavedSessions";
+import { useSchedule } from '@/contexts/ScheduleContext';
 import { BookmarkIcon, CheckIcon, PlusIcon } from "./icons";
 
 type Tone = "light" | "dark" | "primary";
@@ -29,7 +29,7 @@ const styles: Record<Tone, { idle: string; saved: string; size: string }> = {
 };
 
 export function SaveButton({ sessionId, sessionTitle, tone = "light", className = "" }: SaveButtonProps) {
-  const { isSaved, toggle } = useSavedSessions();
+  const { isSaved, toggle } = useSchedule();
   const saved = isSaved(sessionId);
   const style = styles[tone];
 
