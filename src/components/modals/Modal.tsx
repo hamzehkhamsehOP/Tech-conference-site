@@ -1,6 +1,6 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { CloseIcon } from "../icons";
-
 interface ModalProps {
   open: boolean;
   onClose: () => void;
@@ -14,21 +14,29 @@ export function Modal({ open, onClose, labelledBy, contentKey, children }: Modal
   const dialogRef = useRef<HTMLDialogElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [mounted,setMounted] = useState(false);
+
+  useEffect(()=>{
+    setMounted(true);
+  },[])
 
   useEffect(() => {
+    if(!mounted) return;
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
-  }, [open]);
+  }, [mounted, open]);
 
   useEffect(() => {
-    if (!open) return;
+    if ( !mounted||!open) return;
     bodyRef.current?.scrollTo({ top: 0 });
     closeRef.current?.focus();
-  }, [open, contentKey]);
+  }, [mounted, open, contentKey]);
 
-  return (
+  if(!mounted) return null;
+  
+  return createPortal (
     <dialog
       ref={dialogRef}
       aria-labelledby={labelledBy}
@@ -50,6 +58,7 @@ export function Modal({ open, onClose, labelledBy, contentKey, children }: Modal
       <div ref={bodyRef} className="max-h-[90dvh] overflow-y-auto">
         {children}
       </div>
-    </dialog>
+    </dialog>,
+    document.body
   );
 }

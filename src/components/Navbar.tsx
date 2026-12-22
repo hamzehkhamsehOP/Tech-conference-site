@@ -1,9 +1,8 @@
+import { useSchedule } from '@/contexts/ScheduleContext';
 import { conference } from "@/data/conference";
-import { useSavedSessions } from "@/hooks/useSavedSessions";
 import { focusRing } from "@/lib/ui";
 import Link from "next/link";
 import { useRouter } from "next/router";
-
 const links = [
   { href: "/", label: "Home", className: "hidden sm:inline-flex" },
   { href: "/#schedule", label: "Schedule", className: "hidden md:inline-flex" },
@@ -13,7 +12,7 @@ const links = [
 
 export function Navbar() {
   const { pathname } = useRouter();
-  const { count } = useSavedSessions();
+  const {count} = useSchedule();
 
   return (
     <header className="sticky top-0 z-40 bg-ink/95 backdrop-blur-sm">
@@ -29,7 +28,6 @@ export function Navbar() {
           <ul className="flex items-center gap-3">
             {links.map((link) => {
               const active = pathname === link.href;
-              const isMySchedule = link.href === "/my-schedule";
               return (
                 <li key={link.href} className={link.className}>
                   <Link
@@ -42,15 +40,7 @@ export function Navbar() {
                     }`}
                   >
                     {link.label}
-                    {isMySchedule && count > 0 && (
-                      <span
-                        key={count}
-                        className="animate-pop inline-flex min-w-5 justify-center bg-lime px-1 text-[11px] font-bold leading-5 text-ink"
-                      >
-                        {count}
-                        <span className="sr-only"> saved {count === 1 ? "session" : "sessions"}</span>
-                      </span>
-                    )}
+                    {link.href === '/my-schedule' && count > 0 && (<span>{count}</span>)}
                   </Link>
                 </li>
               );

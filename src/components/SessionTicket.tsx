@@ -1,11 +1,11 @@
-import type { ReactNode } from "react";
 import { formatTime } from "@/lib/schedule";
 import { trackStyles } from "@/lib/trackStyles";
 import { getTrackName } from "@/services/trackService";
 import type { ConferenceDay, SessionWithSpeaker } from "@/types";
+import { Chip } from "conference-site-package";
+import type { ReactNode } from "react";
 import { Barcode } from "./Barcode";
 import { SaveButton } from "./SaveButton";
-import { Chip } from "./TrackTag";
 
 interface SessionTicketProps {
   session: SessionWithSpeaker;
